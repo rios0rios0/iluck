@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed the severity table of `.github/skills/code-review/SKILL.md` to judge naming against the repository''s type-prefixed convention and to list this repository''s own load-bearing invariants as Critical instead of tests, mocks, and dependency direction it does not have'
+time: '2026-12-07T08:31:13.941071794Z'
