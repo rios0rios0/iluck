@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-09
+
+### Changed
+
+- refreshed the severity table of `.github/skills/code-review/SKILL.md` to judge naming against the repository's type-prefixed convention and to list this repository's own load-bearing invariants as Critical instead of tests, mocks, and dependency direction it does not have
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.5.2] - 2026-11-04
 
 ### Changed
