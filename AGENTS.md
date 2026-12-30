@@ -23,7 +23,7 @@ iLuck is a **discontinued** iOS slot-machine game (last worked on 2012-04-12), p
 ## Build
 
 - No package manager, no tests, and no build automation. CI is limited to three reusable `rios0rios0/pipelines` workflows: the Claude review (`on: pull_request`) and `@claude` mention (comments, reviews, and issues) workflows, plus `checks.yaml` (the shared rebase and changelog gate, `on: pull_request`). Build is Xcode-only: open `Project/iLuck.xcodeproj`, select an iOS Simulator scheme, Cmd+R.
-- On modern Xcode add `-fno-objc-arc` to the target's *Other C Flags*, or the MRC code will not compile.
+- The project file does not enable ARC. If a modern Xcode reports ARC errors (e.g. "ARC forbids explicit message send of 'release'"), add `-fno-objc-arc` to the target's *Other C Flags*.
 - Prebuilt `Build/iLuck.app` and `Build/iLuck.ipa` run without compiling.
 
 <!-- chlog:start -->
