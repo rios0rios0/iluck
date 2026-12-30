@@ -12,6 +12,7 @@ iLuck is a discontinued iOS slot machine game originally developed in **April 20
 iluck/
 ├── .changes/unreleased/          # chlog changelog fragments
 ├── .github/
+│   ├── CODEOWNERS                # @rios0rios0 owns every path
 │   ├── copilot-instructions.md   # This file
 │   ├── skills/code-review/       # Code-review skill
 │   └── workflows/                # Claude review/mention and checks (rebase + changelog gate)
@@ -57,7 +58,7 @@ iluck/
 
 - **MVC** — standard iOS MVC: `AppDelegate` bootstraps the window; `MasterViewController` owns all game state, UI outlets, and delegate callbacks.
 - **Single-screen app** — one `UIViewController` subclass (`MasterViewController`) handles everything.
-- **Manual Reference Counting (MRC)** — `retain`/`release`/`autorelease` used throughout; the only `@autoreleasepool` is the template one in `main.m`. Modern Xcode requires the `-fno-objc-arc` compiler flag for this target.
+- **Manual Reference Counting (MRC)** — `retain`/`release`/`autorelease` used throughout; the only `@autoreleasepool` is the template one in `main.m`. The project file does not enable ARC; if a modern Xcode reports ARC errors, add `-fno-objc-arc` for this target.
 - **Delegate-based UI** — `UIPickerViewDelegate` and `UIPickerViewDataSource` are both implemented on `MasterViewController`.
 - **Delayed selectors** — `performSelector:withObject:afterDelay:` drives button re-enable and sound sequencing instead of timers or blocks.
 
@@ -84,7 +85,7 @@ App delegate whose `window` and `masterViewController` outlets are instantiated 
 1. Install **Xcode 4.x** (or a modern Xcode with legacy SDK support).
 2. Open `Project/iLuck.xcodeproj`.
 3. Set the active scheme to an **iOS Simulator** target.
-4. If using a modern Xcode, add `-fno-objc-arc` to *Build Settings → Other C Flags* for the `iLuck` target to suppress ARC migration warnings/errors.
+4. If a modern Xcode reports ARC errors, add `-fno-objc-arc` to *Build Settings → Other C Flags* for the `iLuck` target.
 5. Press **Cmd+R** to build and run.
 
 A pre-built `.ipa` and `.app` bundle are available in `Build/` and can be used directly without compiling.

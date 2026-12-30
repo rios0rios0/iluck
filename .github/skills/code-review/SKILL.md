@@ -74,7 +74,7 @@ them before the generic ones.
 
 ```bash
 # open Project/iLuck.xcodeproj in Xcode, target an iOS Simulator, Cmd+R
-# with a modern Xcode: add -fno-objc-arc under Build Settings → Other C Flags
+# if a modern Xcode reports ARC errors: add -fno-objc-arc under Build Settings → Other C Flags
 ```
 
 ## Tests
